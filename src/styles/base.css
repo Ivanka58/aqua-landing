@@ -1,0 +1,574 @@
+/* ==========================================================================
+   База: токены, сброс, типографика, кнопки, служебные классы
+   ========================================================================== */
+
+:root {
+    /* Тёмная палитра — «глубина» */
+    --ink-950: #03101c;
+    --ink-900: #05192b;
+    --ink-850: #06213a;
+    --ink-800: #082a47;
+
+    /* Аква-палитра */
+    --aqua-700: #0a7fc4;
+    --aqua-600: #0aa7e0;
+    --aqua-500: #19c2f0;
+    --aqua-400: #3fd6ff;
+    --aqua-300: #7ee6ff;
+    --mint-400: #5ff2d6;
+    --blue-600: #0b6fd6;
+    --amber-400: #ffc55a;
+    --amber-500: #ffb02e;
+    --tg-500: #2aabee;
+    --tg-600: #229ed9;
+
+    /* Светлая палитра */
+    --paper: #f3f9fe;
+    --paper-2: #e9f4fc;
+    --white: #ffffff;
+    --text-900: #07243a;
+    --text-700: #23485f;
+    --text-500: #4a718c;
+    --text-dim: rgba(214, 236, 251, 0.76);
+    --line-light: rgba(10, 80, 130, 0.1);
+    --line-dark: rgba(126, 230, 255, 0.16);
+
+    /* Градиенты */
+    --grad-aqua: linear-gradient(120deg, #5ff2d6 0%, #3fd6ff 48%, #2e9dff 100%);
+    --grad-text-light: linear-gradient(100deg, #0b8fe6 0%, #0fb2da 52%, #11a07a 100%);
+    --grad-text-dark: linear-gradient(100deg, #a4f6ff 0%, #3fd6ff 46%, #66ffe0 100%);
+    --grad-amber: linear-gradient(110deg, #ffd978 0%, #ffb647 45%, #ff9f2e 75%, #ffd978 100%);
+
+    /* Типографика */
+    --font-display: "Unbounded Variable", "Unbounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "Manrope Variable", "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    /* Сетка */
+    --container: 1260px;
+    --gutter: clamp(18px, 4.2vw, 40px);
+    --radius-lg: 32px;
+    --radius-md: 24px;
+    --radius-sm: 16px;
+    --header-h: 76px;
+
+    /* Кривые */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 4px);
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+html,
+body {
+    overflow-x: clip;
+}
+
+html.is-locked {
+    overflow: hidden;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--text-700);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+body.is-locked {
+    overflow: hidden;
+}
+
+img,
+svg,
+canvas {
+    display: block;
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+::selection {
+    background: var(--aqua-400);
+    color: var(--ink-950);
+}
+
+:focus-visible {
+    outline: 2px solid var(--aqua-500);
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+.section {
+    position: relative;
+    padding-block: clamp(72px, 8.5vw, 118px);
+}
+
+.icon {
+    width: 1em;
+    height: 1em;
+    flex: none;
+    display: inline-block;
+    vertical-align: -0.14em;
+}
+
+.skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 400;
+    padding: 12px 20px;
+    border-radius: 14px;
+    background: var(--aqua-400);
+    color: var(--ink-950);
+    font-weight: 800;
+    transform: translateY(-160%);
+    transition: transform 0.3s var(--ease-out);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+/* ------------------------------ Заголовки -------------------------------- */
+
+.h3 {
+    font-family: var(--font-display);
+    font-weight: 640;
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--text-900);
+}
+
+.grad {
+    background: var(--grad-text-light);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    padding-right: 0.05em;
+    margin-right: -0.05em;
+}
+
+.grad--dark {
+    background: var(--grad-text-dark);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+/* --------------------------- Шапка секции -------------------------------- */
+
+.sec-head {
+    max-width: 860px;
+    margin-bottom: clamp(36px, 4.5vw, 56px);
+}
+
+.sec-head--center {
+    margin-inline: auto;
+    text-align: center;
+}
+
+.sec-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--aqua-700);
+}
+
+.sec-label__num {
+    display: inline-grid;
+    place-items: center;
+    min-width: 34px;
+    height: 26px;
+    padding-inline: 8px;
+    border-radius: 999px;
+    background: rgba(25, 194, 240, 0.14);
+    color: var(--aqua-700);
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.sec-label__line {
+    width: 34px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0.45;
+}
+
+.sec-label--dark {
+    color: var(--aqua-300);
+}
+
+.sec-label--dark .sec-label__num {
+    background: rgba(63, 214, 255, 0.14);
+    color: var(--aqua-300);
+}
+
+.sec-title {
+    font-family: var(--font-display);
+    font-weight: 660;
+    font-size: clamp(1.62rem, 3.4vw, 2.9rem);
+    line-height: 1.14;
+    letter-spacing: -0.015em;
+    color: var(--text-900);
+    text-wrap: balance;
+}
+
+.sec-sub {
+    margin-top: 16px;
+    font-size: clamp(1rem, 1.3vw, 1.16rem);
+    font-weight: 500;
+    color: var(--text-500);
+    text-wrap: pretty;
+}
+
+.sec-sub--sm {
+    margin-top: 8px;
+    font-size: 1rem;
+}
+
+/* -------------------------------- Кнопки --------------------------------- */
+
+.btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 26px;
+    border: 0;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 15px;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+        transform 0.35s var(--ease-out),
+        box-shadow 0.35s var(--ease-out),
+        background-position 0.7s var(--ease-out),
+        background-color 0.3s,
+        border-color 0.3s,
+        color 0.3s;
+}
+
+.btn .icon {
+    font-size: 1.15em;
+    transition: transform 0.35s var(--ease-out);
+}
+
+.btn:hover .icon:not(.icon--tg) {
+    transform: translateX(3px);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn--sm {
+    padding: 10px 18px;
+    font-size: 13.5px;
+}
+
+.btn--lg {
+    padding: 18px 34px;
+    font-size: 16px;
+}
+
+.btn--aqua {
+    color: #04121f;
+    background-image: linear-gradient(110deg, #6ff5dc 0%, #3fd6ff 38%, #2aa6ff 68%, #6ff5dc 100%);
+    background-size: 230% 100%;
+    background-position: 0% 0;
+    box-shadow:
+        0 12px 30px rgba(35, 190, 250, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.btn--aqua:hover {
+    background-position: 100% 0;
+    transform: translateY(-2px);
+    box-shadow:
+        0 18px 38px rgba(35, 190, 250, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.btn--amber {
+    color: #2a1800;
+    background-image: var(--grad-amber);
+    background-size: 230% 100%;
+    background-position: 0% 0;
+    box-shadow:
+        0 12px 30px rgba(255, 160, 40, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.btn--amber:hover {
+    background-position: 100% 0;
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px rgba(255, 160, 40, 0.48);
+}
+
+.btn--tg {
+    color: #fff;
+    background-image: linear-gradient(110deg, #4cc3ff 0%, #2aabee 40%, #1e93d6 68%, #4cc3ff 100%);
+    background-size: 230% 100%;
+    background-position: 0% 0;
+    box-shadow:
+        0 12px 30px rgba(34, 158, 217, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn--tg:hover {
+    background-position: 100% 0;
+    transform: translateY(-2px);
+    box-shadow: 0 18px 38px rgba(34, 158, 217, 0.46);
+}
+
+.btn--tg:hover .icon--tg {
+    transform: translateY(-2px) rotate(-8deg);
+}
+
+.btn--dark {
+    color: #fff;
+    background-image: linear-gradient(110deg, #0b3558 0%, #072845 45%, #041b30 75%, #0b3558 100%);
+    background-size: 230% 100%;
+    background-position: 0% 0;
+    box-shadow:
+        0 14px 34px rgba(6, 34, 58, 0.32),
+        inset 0 1px 0 rgba(126, 230, 255, 0.22);
+}
+
+.btn--dark:hover {
+    background-position: 100% 0;
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px rgba(6, 34, 58, 0.4);
+}
+
+.btn--outline {
+    color: var(--text-900);
+    background: rgba(255, 255, 255, 0.7);
+    border: 1.5px solid rgba(10, 110, 170, 0.24);
+}
+
+.btn--outline:hover {
+    background: #fff;
+    border-color: var(--aqua-500);
+    color: var(--aqua-700);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(12, 90, 140, 0.12);
+}
+
+/* ---------------------------- Появление при скролле ---------------------- */
+
+html.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+}
+
+html.js [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+}
+
+html.js .hero__line {
+    transform: translateY(114%);
+}
+
+html.js [data-hero="badge"],
+html.js [data-hero="slogan"],
+html.js [data-hero="order"],
+html.js [data-hero="visual"],
+html.js .hero__chip,
+html.js .hero__float {
+    opacity: 0;
+}
+
+/* Класс is-in ставится из JS после появления элемента и перекрывает стартовое скрытие */
+html.js .hero__line.is-in,
+html.js [data-hero].is-in,
+html.js .hero__chip.is-in,
+html.js .hero__float.is-in {
+    opacity: 1;
+}
+
+html.js .hero__line.is-in,
+html.js [data-hero].is-in {
+    transform: none;
+}
+
+/* Анимации выключены (reduced motion или скрипт не смог запуститься) */
+html.is-reduced [data-reveal],
+html.no-motion [data-reveal],
+html.is-reduced [data-hero],
+html.no-motion [data-hero],
+html.is-reduced .hero__chip,
+html.no-motion .hero__chip {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+}
+
+html.is-reduced .hero__float,
+html.no-motion .hero__float {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+html.is-reduced .hero__line,
+html.no-motion .hero__line {
+    transform: none !important;
+}
+
+html.is-reduced .marquee__track,
+html.no-motion .marquee__track {
+    animation: none !important;
+}
+
+html.is-reduced .hero__caret,
+html.no-motion .hero__caret {
+    display: none;
+}
+
+/* ------------------------------ Keyframes -------------------------------- */
+
+@keyframes float-y {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes pulse-dot {
+    0% {
+        box-shadow: 0 0 0 0 rgba(95, 242, 214, 0.55);
+    }
+    70% {
+        box-shadow: 0 0 0 9px rgba(95, 242, 214, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(95, 242, 214, 0);
+    }
+}
+
+@keyframes caret-blink {
+    0%,
+    45% {
+        opacity: 1;
+    }
+    50%,
+    95% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes marquee-move {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@keyframes glow-drift {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(4%, -5%, 0) scale(1.08);
+    }
+}
+
+@keyframes spin-slow {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* -------------------------- Reduced motion (CSS) ------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <title>Доставка технической воды и установка бочек/резервуаров в Донецке | АкваДелив</title>
+        <meta
+            name="description"
+            content="Чистая техническая вода с доставкой по Донецку и Макеевке. От 100 литров до 2 кубов, до 6 этажа. Установка бочек и резервуаров для воды под ключ. Без предоплаты. Звоните!"
+        />
+        <meta
+            name="keywords"
+            content="доставка технической воды Донецк, техническая вода Донецк, вода в бочках Донецк, установка резервуаров для воды, бочки для воды Донецк, грузоперевозки Донецк, АкваДелив"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="theme-color" content="#04121f" />
+        <meta name="format-detection" content="telephone=no" />
+
+        <link rel="icon" type="image/png" href="/logo.png" />
+        <link rel="apple-touch-icon" href="/logo.png" />
+
+        <meta property="og:title" content="АкваДелив — вода с доставкой и резервуары в Донецке" />
+        <meta
+            property="og:description"
+            content="Чистая техническая вода для дома, производства и стройки. Установка бочек и резервуаров. Доставка по Донецку и Макеевке. Оплата после доставки."
+        />
+        <meta property="og:image" content="https://aquadeliv-doneck.shop/logo.png" />
+        <meta property="og:image:width" content="512" />
+        <meta property="og:image:height" content="512" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://aquadeliv-doneck.shop" />
+        <meta property="og:locale" content="ru_RU" />
+        <meta property="og:site_name" content="АкваДелив" />
+        <meta name="twitter:card" content="summary" />
+
+        <!--
+            Тёмный фон до загрузки стилей + класс для анимаций появления.
+            Если модуль main.js не запустился за 3.5 c — показываем контент без анимаций.
+        -->
+        <style>
+            html {
+                background: #03101c;
+            }
+        </style>
+        <script>
+            (function () {
+                var d = document.documentElement;
+                var reduced = false;
+                try {
+                    reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                } catch (e) {}
+                if (reduced) d.classList.add("is-reduced");
+                else d.classList.add("js");
+                window.setTimeout(function () {
+                    if (!window.__aqua || !window.__aqua.booted) d.classList.add("no-motion");
+                }, 3500);
+            })();
+        </script>
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "LocalBusiness",
+                "name": "АкваДелив",
+                "description": "Доставка чистой технической воды по Донецку и Макеевке от 100 литров до 2 кубов, подъём до 6 этажа. Установка бочек и резервуаров для воды под ключ. Грузоперевозки.",
+                "telephone": "+7 949 401 08 11",
+                "url": "https://aquadeliv-doneck.shop/",
+                "image": "https://aquadeliv-doneck.shop/logo.png",
+                "priceRange": "от 1 500 ₽",
+                "areaServed": ["Донецк", "Макеевка"],
+                "openingHours": "Mo-Su 09:00-20:00",
+                "sameAs": ["https://t.me/ZaharSok"]
+            }
+        </script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Перейти к содержанию</a>
+        <div id="app"></div>
+
+        <noscript>
+            <div
+                style="
+                    min-height: 100vh;
+                    display: grid;
+                    place-items: center;
+                    padding: 32px 20px;
+                    text-align: center;
+                    color: #e6f4ff;
+                    font-family: system-ui, sans-serif;
+                    background: linear-gradient(165deg, #03101c, #062540);
+                "
+            >
+                <div style="max-width: 520px">
+                    <h1 style="font-size: 28px; line-height: 1.25; margin-bottom: 12px">АкваДелив — доставка технической воды в Донецке</h1>
+                    <p style="margin-bottom: 18px; line-height: 1.6; opacity: 0.85">
+                        Чистая техническая вода от 100 литров до 2 кубов, до 6 этажа. Установка бочек и резервуаров для воды под ключ.
+                        Оплата после доставки.
+                    </p>
+                    <p style="margin-bottom: 8px; font-size: 22px; font-weight: 700">
+                        <a href="tel:+79494010811" style="color: #3fd6ff">+7 949 401 08 11</a>
+                    </p>
+                    <p style="opacity: 0.8">
+                        Telegram: <a href="https://t.me/ZaharSok" style="color: #3fd6ff">@ZaharSok</a> · Принимаем заявки с 9:00 до 20:00
+                    </p>
+                </div>
+            </div>
+        </noscript>
+
+        <script type="module" src="/src/main.js"></script>
+    </body>
+</html>

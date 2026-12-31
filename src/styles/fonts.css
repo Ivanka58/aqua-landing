@@ -1,0 +1,55 @@
+/* Локальные вариативные шрифты (без внешних запросов к Google Fonts) */
+
+@font-face {
+    font-family: "Unbounded Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 900;
+    src: url("../assets/fonts/unbounded-cyrillic-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+20, U+A0, U+301, U+400-45F, U+490-491, U+2116;
+}
+
+@font-face {
+    font-family: "Unbounded Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 900;
+    src: url("../assets/fonts/unbounded-cyrillic-ext-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+20, U+A0, U+20B4;
+}
+
+@font-face {
+    font-family: "Unbounded Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 900;
+    src: url("../assets/fonts/unbounded-latin-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+20-7E, U+A0, U+A9, U+AB, U+BB, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+20AC, U+20BD, U+2122, U+2190-2193;
+}
+
+@font-face {
+    font-family: "Manrope Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url("../assets/fonts/manrope-cyrillic-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+D, U+20, U+A0, U+400-45F, U+490-491, U+2116;
+}
+
+@font-face {
+    font-family: "Manrope Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url("../assets/fonts/manrope-cyrillic-ext-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+D, U+20, U+A0, U+4AE-4AF, U+4BA-4BB, U+4E8-4E9, U+20B4;
+}
+
+@font-face {
+    font-family: "Manrope Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url("../assets/fonts/manrope-latin-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+2000-206F, U+20AC, U+20BD, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}

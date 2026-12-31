@@ -1,0 +1,587 @@
+/* ==========================================================================
+   Hero, 3D-сцена, бегущая строка
+   ========================================================================== */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    padding: calc(var(--header-h) + 36px) 0 clamp(88px, 9vw, 118px);
+    overflow: hidden;
+    color: #fff;
+    background:
+        radial-gradient(95% 80% at 80% 8%, rgba(30, 150, 250, 0.24), transparent 58%),
+        radial-gradient(80% 70% at 4% 96%, rgba(95, 242, 214, 0.12), transparent 60%),
+        linear-gradient(168deg, #03101c 0%, #051c31 46%, #062540 100%);
+}
+
+.hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.hero__glow {
+    position: absolute;
+    border-radius: 50%;
+    animation: glow-drift 18s ease-in-out infinite;
+    will-change: transform;
+}
+
+.hero__glow--a {
+    top: -220px;
+    right: -160px;
+    width: min(64vw, 760px);
+    aspect-ratio: 1;
+    background: radial-gradient(circle, rgba(46, 157, 255, 0.42) 0%, rgba(46, 157, 255, 0.12) 42%, transparent 68%);
+}
+
+.hero__glow--b {
+    bottom: -260px;
+    left: -200px;
+    width: min(56vw, 640px);
+    aspect-ratio: 1;
+    background: radial-gradient(circle, rgba(95, 242, 214, 0.24) 0%, rgba(95, 242, 214, 0.06) 45%, transparent 68%);
+    animation-delay: -9s;
+}
+
+.hero__dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(126, 230, 255, 0.15) 1px, transparent 1.4px);
+    background-size: 30px 30px;
+    -webkit-mask-image: radial-gradient(72% 68% at 58% 42%, #000 0%, transparent 74%);
+    mask-image: radial-gradient(72% 68% at 58% 42%, #000 0%, transparent 74%);
+}
+
+.hero__rings {
+    position: absolute;
+    right: -10%;
+    top: 50%;
+    width: min(58vw, 760px);
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    border: 1px solid rgba(126, 230, 255, 0.1);
+    background: repeating-radial-gradient(circle at 50% 50%, transparent 0 122px, rgba(126, 230, 255, 0.065) 122px 123px);
+    opacity: 0.9;
+}
+
+.hero__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(18px, 3vw, 48px);
+}
+
+.hero__content {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+}
+
+.hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 12px;
+    border-radius: 999px;
+    background: rgba(126, 230, 255, 0.09);
+    border: 1px solid rgba(126, 230, 255, 0.22);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #c9f1ff;
+}
+
+.hero__pulse {
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--mint-400);
+    animation: pulse-dot 2.4s ease-out infinite;
+}
+
+.hero__title {
+    margin-top: 22px;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.25vw, 3.5rem);
+    font-weight: 720;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #fff;
+}
+
+.mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+}
+
+.hero__line {
+    display: block;
+    will-change: transform;
+}
+
+.hero__strong {
+    background: var(--grad-text-dark);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    padding-right: 0.05em;
+    margin-right: -0.05em;
+}
+
+.hero__slogan {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 500px;
+    min-height: 58px;
+    margin-top: 24px;
+    padding: 12px 20px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, rgba(126, 230, 255, 0.13), rgba(126, 230, 255, 0.04));
+    border: 1px solid rgba(126, 230, 255, 0.2);
+}
+
+.hero__slogan-icon {
+    flex: none;
+    font-size: 19px;
+    line-height: 1;
+}
+
+.hero__slogan-text {
+    font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+    font-weight: 700;
+    line-height: 1.35;
+    color: #fff;
+}
+
+.hero__caret {
+    flex: none;
+    width: 2px;
+    height: 1.15em;
+    margin-left: 1px;
+    border-radius: 2px;
+    background: var(--aqua-400);
+    animation: caret-blink 1s step-end infinite;
+}
+
+.hero__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.hero__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px 8px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: rgba(226, 243, 255, 0.92);
+    transition:
+        transform 0.3s var(--ease-out),
+        border-color 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.hero__chip .icon {
+    font-size: 16px;
+    color: var(--aqua-400);
+}
+
+.hero__chip:hover {
+    transform: translateY(-2px);
+    border-color: rgba(126, 230, 255, 0.42);
+    background: rgba(126, 230, 255, 0.1);
+}
+
+.hero__order {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.hero__price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+}
+
+.hero__price span {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.hero__price strong {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.1vw, 1.65rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--amber-400);
+    white-space: nowrap;
+}
+
+.hero__cta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+}
+
+.hero__btn {
+    min-width: 232px;
+}
+
+.hero__phone-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.hero__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #fff;
+    white-space: nowrap;
+    transition: color 0.25s ease;
+}
+
+.hero__phone .icon {
+    font-size: 0.95em;
+    color: var(--aqua-400);
+}
+
+.hero__phone:hover {
+    color: var(--aqua-300);
+}
+
+.hero__phone-hint {
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(200, 230, 250, 0.55);
+}
+
+/* --------------------------- Визуал и 3D-сцена --------------------------- */
+
+.hero__visual {
+    position: relative;
+    min-width: 0;
+}
+
+.scene {
+    position: relative;
+    width: 100%;
+    isolation: isolate;
+}
+
+.scene--bottle {
+    height: clamp(400px, 42vw, 590px);
+}
+
+.scene__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+    touch-action: pan-y;
+}
+
+.scene.is-ready .scene__canvas {
+    opacity: 1;
+}
+
+.scene__fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    transition:
+        opacity 0.6s ease,
+        visibility 0s linear 0s;
+}
+
+.scene.is-ready .scene__fallback {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.6s ease,
+        visibility 0s linear 0.6s;
+}
+
+.scene__fallback-svg {
+    height: 92%;
+    width: auto;
+    filter: drop-shadow(0 30px 40px rgba(1, 10, 20, 0.45));
+}
+
+.scene.is-failed .scene__canvas {
+    display: none;
+}
+
+.scene__glow {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    width: 82%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(63, 214, 255, 0.32) 0%, rgba(46, 157, 255, 0.14) 38%, transparent 68%);
+    pointer-events: none;
+}
+
+.hero__float {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 11px 16px;
+    border-radius: 18px;
+    background: rgba(7, 32, 56, 0.66);
+    border: 1px solid rgba(126, 230, 255, 0.24);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 16px 34px rgba(2, 12, 24, 0.32);
+    animation: float-y 6.5s ease-in-out infinite;
+}
+
+.hero__float strong {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--aqua-300);
+    white-space: nowrap;
+}
+
+.hero__float span {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-dim);
+    white-space: nowrap;
+}
+
+.hero__float--1 {
+    top: 12%;
+    left: 0;
+    animation-delay: -1.2s;
+}
+
+.hero__float--2 {
+    top: 42%;
+    right: 0;
+    animation-delay: -3.6s;
+}
+
+.hero__float--3 {
+    bottom: 7%;
+    left: 5%;
+    animation-delay: -5.1s;
+}
+
+/* ----------------------------- Бегущая строка ---------------------------- */
+
+.marquee {
+    position: relative;
+    z-index: 5;
+    width: 104%;
+    margin: -34px 0 0 -2%;
+    padding: 15px 0;
+    overflow: hidden;
+    transform: rotate(-1.4deg);
+    background: linear-gradient(90deg, #5ff2d6 0%, #3fd6ff 46%, #2e9dff 100%);
+    color: #04121f;
+    box-shadow: 0 22px 44px rgba(2, 16, 30, 0.32);
+}
+
+.marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee-move 40s linear infinite;
+    will-change: transform;
+}
+
+.marquee__group {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding-right: 28px;
+}
+
+.marquee__item {
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.marquee__dot {
+    display: inline-flex;
+    font-size: 17px;
+    opacity: 0.7;
+}
+
+/* ------------------------------ Адаптивность ----------------------------- */
+
+@media (max-width: 1023px) {
+    .hero {
+        min-height: 0;
+        padding: calc(var(--header-h) + 26px) 0 76px;
+    }
+
+    .hero__grid {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .hero__content {
+        display: contents;
+    }
+
+    .hero__badge {
+        order: 1;
+        align-self: center;
+        text-align: center;
+    }
+
+    .hero__title {
+        order: 2;
+        margin-top: 18px;
+        text-align: center;
+        font-size: clamp(1.9rem, 7vw, 3.2rem);
+    }
+
+    .hero__slogan {
+        order: 3;
+        margin: 20px auto 0;
+        max-width: 520px;
+    }
+
+    .hero__visual {
+        order: 4;
+        margin-top: 6px;
+    }
+
+    .scene--bottle {
+        height: clamp(320px, 62vw, 460px);
+    }
+
+    .hero__order {
+        order: 5;
+        margin-top: 6px;
+        align-items: center;
+        text-align: center;
+    }
+
+    .hero__price {
+        justify-content: center;
+    }
+
+    .hero__cta {
+        justify-content: center;
+    }
+
+    .hero__phone-wrap {
+        align-items: center;
+    }
+
+    .hero__chips {
+        order: 6;
+        justify-content: center;
+        margin-top: 22px;
+    }
+
+    .hero__rings {
+        right: 50%;
+        top: 58%;
+        width: min(110vw, 620px);
+        transform: translate(50%, -50%);
+    }
+
+    .marquee {
+        margin-top: -26px;
+        padding: 12px 0;
+    }
+
+    .marquee__item {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 720px) {
+    .hero__float {
+        display: none;
+    }
+
+    .hero__btn {
+        min-width: 0;
+        width: 100%;
+        max-width: 340px;
+    }
+
+    .hero__cta {
+        flex-direction: column;
+        gap: 14px;
+        width: 100%;
+    }
+
+    .hero__chips {
+        gap: 7px;
+    }
+
+    .hero__chip {
+        font-size: 12.5px;
+        padding: 7px 12px 7px 10px;
+    }
+}
+
+@media (max-width: 420px) {
+    .hero__title {
+        font-size: clamp(1.72rem, 8.6vw, 2.1rem);
+    }
+
+    .hero__slogan {
+        padding: 11px 15px;
+        min-height: 54px;
+    }
+
+    .hero__badge {
+        font-size: 10.5px;
+        padding: 7px 13px 7px 10px;
+    }
+}
